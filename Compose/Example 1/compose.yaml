@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  backend:
+    image: registry.access.redhat.com/ubi8/httpd-24
+    ports:
+      - "8081:8080"
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
