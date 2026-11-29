@@ -1,0 +1,26 @@
+version: "3.8"
+services:
+  backend:
+    container_name: backend       
+    image: registry.access.redhat.com/ubi8/httpd-24
+    ports:
+      - "8081:8080"
+    networks: 
+      - mynet
+  db:
+    container_name: db
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+    networks: 
+      - mynet
+    volumes:
+#      - myvol:/var/lib/mysql
+      - test-vol:/var/lib/mysql
+networks:
+  mynet: 
+    name: mynet
+volumes:
+  myvol: {}
+  test-vol:
+    external: true
