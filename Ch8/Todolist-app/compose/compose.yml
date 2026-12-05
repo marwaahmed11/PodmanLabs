@@ -1,0 +1,34 @@
+ #docker run -d --name mongodb -p 27017:27017 --net my-net marwaahmed11/mongodb:v2
+services:
+  db:
+    image: marwaahmed11/mongodb:v2
+    container_name: "mongodb"
+    ports:
+      - "27017:27017"
+    volumes:
+      - "db-data:/data/db"
+    networks:
+      - my-net
+# docker run -d --name backend -p 8088:8080 --net my-net marwaahmed11/backend:v2
+  backend:
+    container_name: "backend"
+    image: marwaahmed11/backend:v2 
+    ports:
+      - "8088:8080"
+    networks:
+      - my-net
+
+# docker run -d --name frontend -p 8089:3000 --net my-net marwaahmed11/frontend:v2
+  frontend:
+    container_name: "frontend"
+    image: marwaahmed11/frontend:v2
+    ports:
+      - "8089:3000"
+    networks:
+      - my-net
+
+volumes:
+  db-data:
+
+networks:
+  my-net:

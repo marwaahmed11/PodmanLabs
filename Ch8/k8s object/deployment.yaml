@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: node-container
+        image: marwaahmed11/node-app:v1.0
+
+
+# k create deployment example-deployment --image=nginx --replicas=3 --dry-run=client -o yaml
+# k expose service app-ui --dry-run=client -o yaml

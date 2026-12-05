@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: node-pod
+  # namespace: example-project 3
+  labels:
+      app: myapp 
+spec:
+  containers: # (-) list/array
+  - name: node-container
+    image: marwaahmed11/node-app:v1.0
+    ports:
+    - containerPort: 80
+    env: 
+    - name: GREETING
+      value: "Hello from the awesome container"
+
+
+## If you use custom image, you must push it first on docker hub
+# docker login 
+# docker tag node-app:v2.0 marwaahmed11/node-app:v2.0
+# docker push marwaahmed11/node-app:v2.0 
+
+
+# minikube start 
+# alias k=kubectl 
+
+# k run nginx-pod  --image=nginx  --env GREETING='Hello from the awesome container'  --port=8080 --dry-run=client -o yaml
+# k create -f new.yaml
+# k apply -f new.yaml
+
+# k expose pod nginx  --port=8080 --target-port=8080  --name=backend-service --selector='app=myapp' --dry-run=client -o yaml > svc.yaml
+# k create -f svc.yaml
+
+# k expose example-deployment --port=80 --target-port=80 --name=example-svc --selector='app=example-deployment'

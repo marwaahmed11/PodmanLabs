@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: node-replica
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+  template: # pod declaration 
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: node-cont
+        image: marwaahmed11/node-app:v1.0

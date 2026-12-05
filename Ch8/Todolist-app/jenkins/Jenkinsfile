@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+
+    environment {
+        REGISTRY = "marwaahmed11"
+        TAG = "v4"
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/marwaahmed11/Internship.git',
+                    credentialsId: 'github-cred'
+            }
+        }
+
+        stage('Build Docker Images') {
+            steps {
+                sh """
+                docker build -t $REGISTRY/frontend:$TAG ./client
+                docker build -t $REGISTRY/backend:$TAG ./server
+                docker build -t $REGISTRY/db:$TAG ./database
+               docker ps 
+                """
+            }
+        }
+
+        stage('Login & Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-cred', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+                    sh """
+                    echo $PASSWORD | docker login -u $USERNAME --password-stdin
+
+                    docker push $REGISTRY/frontend:$TAG
+                    docker push $REGISTRY/backend:$TAG
+                    docker push $REGISTRY/db:$TAG
+
+                    """
+                }
+            }
+        }
+
+        stage('CD') {
+            steps {
+                 withCredentials([usernamePassword(credentialsId: 'dockerhub-cred', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+                sh """
+                docker network create app-net
+                docker run -d --name mongodb -p 27017:27017 --net app-net $REGISTRY/db:$TAG 
+                docker run -d  -p 8088:8080 -e PORT=8080  --net app-net --name backend $REGISTRY/backend:$TAG
+                docker run -d  -p 8090:3000 --net app-net --name frontend $REGISTRY/frontend:$TAG
+                docker ps -a
+                """
+                }
+            }
+        }
+    }
+}
